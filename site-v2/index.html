@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experimental Psycholinguistics Lab — CIAE, Universidad de Chile</title>
+  <meta name="description" content="The Experimental Psycholinguistics Lab at CIAE, Universidad de Chile, studies how people understand language in real time, using eye tracking and experimental methods across the lifespan.">
+  <link rel="alternate" hreflang="en" href="https://experimental-psycholinguistics.cl/">
+  <link rel="alternate" hreflang="es" href="https://experimental-psycholinguistics.cl/es/">
+  <link rel="stylesheet" href="style.css?v=10">
+  <script src="theme.js?v=4"></script>
+</head>
+<body>
+  <div class="strip"><div class="wrap">
+    <span class="rec">Session in progress<span class="hide-sm">&nbsp;· CIAE · Universidad de Chile · 1000 Hz</span></span>
+    <button class="gaze-toggle" id="gaze-toggle" type="button">Gaze trail · off</button>
+  </div></div>
+  <header class="top"><div class="wrap">
+    <a class="logo" href="index.html" aria-label="Experimental Psycholinguistics Lab, home">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16s5-9 14-9 14 9 14 9-5 9-14 9S2 16 2 16z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle class="iris" cx="16" cy="16" r="5"/></svg>
+      <span>Experimental<br>Psycholinguistics Lab</span>
+    </a>
+    <nav class="menu" aria-label="Main">
+      <a href="research.html">Research</a>
+      <a href="people.html">People</a>
+      <a href="projects.html">Projects</a>
+      <a href="publications.html">Publications</a>
+      <a href="join.html" class="pill">Join the lab</a>
+      <a class="lang" href="es/index.html" hreflang="es" title="Ver en español" aria-label="Ver en español"><span class="on">EN</span><span>ES</span></a>
+    </nav>
+  </div></header>
+
+  <main id="top">
+    <!-- HERO: the lab name is a reading stimulus; a simulated scanpath is replayed over it -->
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Center for Advanced Research in Education (CIAE) · Universidad de Chile</p>
+        <div class="stage" id="stage">
+          <h1 class="display stimulus">
+            <span class="w">Experimental</span><br>
+            <span class="w">Psycho-</span><br>
+            <span class="w">linguistics</span><br>
+            <span class="w" style="color: var(--fix)">Lab</span>
+          </h1>
+          <svg class="scanpath" id="scanpath" aria-hidden="true"></svg>
+        </div>
+        <div class="hero-foot">
+          <p class="tagline">We watch the eyes to see how minds make meaning.</p>
+          <div class="readout" id="readout" aria-hidden="true">eye tracker ready</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISUAL WORLD: navigation as a visual-world display -->
+    <section class="block">
+      <div class="wrap">
+        <p class="eyebrow">Visual world · where to look next</p>
+        <div class="vwp-head">
+          <p class="utterance" id="utterance"></p>
+          <p class="vwp-note">The dot moves at the verb, before the noun is heard: anticipatory eye movements, as in a visual-world experiment.</p>
+        </div>
+        <div class="vwp" id="vwp">
+          <a class="q" data-q="research" href="research.html">
+            <div class="q-top">
+              <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 32s10-16 26-16 26 16 26 16-10 16-26 16S6 32 6 32z"/><circle class="accent" cx="32" cy="32" r="8"/><path class="accent" d="M32 4v6M32 54v6"/></svg>
+              <span class="q-meta">AOI 1</span>
+            </div>
+            <span class="q-label">Research</span>
+          </a>
+          <a class="q" data-q="people" href="people.html">
+            <div class="q-top">
+              <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="9"/><path d="M15 54c2-10 9-16 17-16s15 6 17 16"/><circle class="accent" cx="11" cy="28" r="5"/><circle class="accent" cx="53" cy="28" r="5"/></svg>
+              <span class="q-meta">AOI 2</span>
+            </div>
+            <span class="q-label">People</span>
+          </a>
+          <a class="q" data-q="publications" href="publications.html">
+            <div class="q-top">
+              <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14h17a7 7 0 0 1 7 7v33a6 6 0 0 0-6-6H8z"/><path d="M56 14H39a7 7 0 0 0-7 7v33a6 6 0 0 1 6-6h18z"/><path class="accent" d="M14 24h11M14 31h11M39 24h11M39 31h7"/></svg>
+              <span class="q-meta">AOI 3</span>
+            </div>
+            <span class="q-label">Publications</span>
+          </a>
+          <a class="q" data-q="join" href="join.html">
+            <div class="q-top">
+              <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24"/><path class="accent" d="M32 21v22M21 32h22"/></svg>
+              <span class="q-meta">AOI 4</span>
+            </div>
+            <span class="q-label">Join the lab</span>
+          </a>
+          <div class="vwp-cross" aria-hidden="true">+</div>
+          <div class="gaze-dot" id="gaze-dot" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRIALS: recent publications, one per trial, fixation cross in between -->
+    <section class="block">
+      <div class="wrap">
+        <div class="trials-head">
+          <div>
+            <p class="eyebrow">Latest trials · <span id="trial-year">2026</span></p>
+            <h2 class="display" style="margin-bottom:0">Recent publications</h2>
+          </div>
+          <div class="trial-ctrl">
+            <button type="button" id="trial-prev" aria-label="Previous publication">←</button>
+            <button type="button" id="trial-next" aria-label="Next publication">→</button>
+          </div>
+        </div>
+        <div class="trial" id="trial">
+          <div class="trial-meta"><span id="trial-count">trial 01</span><span>stimulus onset</span></div>
+          <div class="trial-fix" aria-hidden="true">+</div>
+          <p class="trial-item" id="trial-item" aria-live="polite">Kronmüller, E., &amp; <b>Guerra, E.</b> (2026). Adapting pragmatic interpretation in multiparty conversations: Mutual exclusivity inferences across speaker and context. <em>Language and Cognition, 18</em>, e43.</p>
+          <div class="trial-bar" id="trial-bar"></div>
+        </div>
+        <p style="margin-top:1.75rem"><a class="more" href="publications.html">All publications →</a></p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 class="display">Come see<br>what we see.</h2>
+        </div>
+        <div>
+          <address>
+            Experimental Psycholinguistics Lab<br>
+            Center for Advanced Research in Education (CIAE)<br>
+            Universidad de Chile<br>
+            Periodista José Carrasco Tapia Nº 75, Santiago, Chile<br>
+            <a href="mailto:ernesto.guerra@ciae.uchile.cl">ernesto.guerra@ciae.uchile.cl</a>
+          </address>
+          <a class="btn" href="join.html">Join the lab →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot"><div class="wrap">
+    <span>© <span data-year-now>2026</span> Experimental Psycholinguistics Lab · CIAE · Universidad de Chile</span>
+    <span>All gaze data on this site is simulated.</span>
+  </div></footer>
+  <script src="app.js?v=6"></script>
+</body>
+</html>

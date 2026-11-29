@@ -1,0 +1,6 @@
+# Only the public website (site-v2) and the publishing workflow go to GitHub.
+# Everything else in this folder (old versions, setup scripts, Caddyfile, notes) stays private on this PC.
+/*
+!/.gitignore
+!/.github/
+!/site-v2/
